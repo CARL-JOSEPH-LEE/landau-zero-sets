@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "引用本项目时请注明作者、标题与所用提交。原始证明的出处见 NOTICE。"
+message: "引用论文请使用 Hexagon 预印本编号 2612.11730v1。引用形式化证明请注明作者、标题与所用提交。原始证明的出处见 NOTICE。"
 type: software
 title: "Common Zeros of Planar Landau Eigenfunctions"
 authors:
@@ -7,6 +7,8 @@ authors:
     given-names: "Zhongshu"
     orcid: "https://orcid.org/0009-0000-8241-0182"
 license: Apache-2.0
+url: "https://hexagonmath.org/2612.11730v1"
+date-released: "2026-12-30"
 repository-code: "https://github.com/CARL-JOSEPH-LEE/landau-zero-sets"
 keywords:
   - Landau levels
