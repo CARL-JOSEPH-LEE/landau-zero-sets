@@ -340,7 +340,7 @@ Indeed, conjugate \(U(u,z)=0\), use \(\bar z=1/(uz)\) and multiply by \((uz)^d\)
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:entire}]
-Choose a member \(F_i\in\F\). It is nonzero by independence. Proposition~\ref{prop:shape} and Lemma~\ref{lem:line}, applied to its accumulating zeros, give infinitely many on one circle \(C(c,r)\). By Lemma~\ref{lem:mode} its centered function is a polynomial. Lemma~\ref{lem:finite} now puts all its zeros, apart from the possible center, on finitely many concentric circles.
+Choose \(F_i\in\F\), nonzero by independence. The zeros of \(\LL F_i\) accumulate. By Proposition~\ref{prop:shape} and Lemma~\ref{lem:line}, infinitely many lie on one circle \(C(c,r)\). Lemma~\ref{lem:mode} makes the centered input a polynomial. By \eqref{eq:shift} and Lemma~\ref{lem:finite}, all zeros of \(\LL F_i\) other than \(c\) lie on finitely many circles centered at \(c\).
 
 Retain just the radii \(R\) on which the \emph{common} zero set is infinite. At least one survives. Applying Lemma~\ref{lem:mode} to every member gives full common circles and \eqref{eq:center}. All remaining common zeros form a finite set.
 
@@ -361,7 +361,7 @@ Their common zero set also contains the isolated point \(0\), as one sees from \
 
 \section{Formal proofs}\label{sec:lean}
 
-The Lean~4 sources use Mathlib with a locked dependency manifest. The \mainlean{Goldbach theorem} gives Theorem~\ref{th:entire} with one Gaussian norm assumption. The links below point to the original files or to the accompanying proofs for this paper.
+The \mainlean{common-zero theorem in the Goldbach Proofs repository} gives Theorem~\ref{th:entire} with one Gaussian norm assumption. We use Lean~4 and Mathlib. The links point to the original files or to the accompanying proofs for this paper.
 
 \begin{center}
 \small\renewcommand{\arraystretch}{1.16}
@@ -376,11 +376,11 @@ Lemma~\ref{lem:jet} & \href{\revURL/Paper/Bound.lean\#L46-L90}{Order} · \href{\
 Lemma~\ref{lem:branch} & \href{\gbURL/LDGerm/LDGerm.lean\#L351-L360}{Taylor balance} · \href{\gbURL/LDGerm/LDGerm.lean\#L497-L531}{common germ} \\
 Lemma~\ref{lem:component} & \href{\gbURL/LDGrowth/GluedBranches.lean\#L1142-L1162}{Gluing} · \href{\gbURL/LDReflect/Reflection.lean\#L258-L278}{reflection} · \href{\gbURL/LDImplicit/Implicit.lean\#L232-L242}{divisibility} \\
 Lemma~\ref{lem:limit} & \href{\gbURL/LandauLimit/Jet.lean\#L366-L390}{Limiting jets} · \href{\gbURL/LandauLimit/Jet.lean\#L464-L483}{rescaling} · \href{\gbURL/LandauLimit/Collapse.lean\#L48-L77}{leading terms} \\
-Proposition~\ref{prop:shape} & \href{\gbURL/LDReflect/Dichotomy.lean\#L86-L98}{Dichotomy} · \href{\gbURL/LDRegular/Regular.lean\#L231-L244}{root bounds} · \href{\gbURL/LDShape/Shape.lean\#L210-L223}{circle} · \href{\gbURL/LandauLimit/Circle.lean\#L18-L49}{assembly} \\
+Proposition~\ref{prop:shape} & \href{\gbURL/LDReflect/Dichotomy.lean\#L86-L98}{Dichotomy} · \href{\gbURL/LDRegular/Regular.lean\#L149-L155}{roots} · \href{\gbURL/LDRegular/Regular.lean\#L231-L244}{coefficients} · \href{\gbURL/LDShape/Shape.lean\#L210-L223}{circle} · \href{\gbURL/LandauLimit/Circle.lean\#L18-L49}{assembly} \\
 Lemma~\ref{lem:line} & \href{\gbURL/LDLine/LDLine.lean\#L160-L189}{ODE} · \href{\gbURL/LDLine/LDLine.lean\#L360-L377}{decay} · \href{\gbURL/LDLine/LDLine.lean\#L445-L456}{exclusion} \\
 Lemma~\ref{lem:mode} & \href{\gbURL/LDPoly/Poly.lean\#L93-L102}{Continuation} · \href{\gbURL/LDPoly/Poly.lean\#L223-L232}{modes} · \href{\revURL/Paper/Modes.lean\#L13-L35}{joint test} \\
 Lemma~\ref{lem:finite} & \href{\gbURL/LDPoly/Poly.lean\#L432-L455}{Resultant} · \href{\gbURL/LDPoly/Poly.lean\#L506-L541}{radii} · \href{\gbURL/LDPoly/Poly.lean\#L568-L598}{cover} \\
-Bound~\eqref{eq:main} & \href{\gbURL/LandauLimit/Common.lean\#L31-L53}{Family} · \href{\gbURL/LDConstraints/Tradeoff.lean\#L92-L106}{rank} · \href{\gbURL/LDConstraints/Tradeoff.lean\#L145-L170}{joint bound} \\
+Bound~\eqref{eq:main} & \href{\gbURL/LandauLimit/Common.lean\#L31-L53}{Family} · \href{\gbURL/LDConstraints/Tradeoff.lean\#L42-L87}{rank} · \href{\gbURL/LDConstraints/Tradeoff.lean\#L92-L106}{modes} · \href{\gbURL/LDConstraints/Tradeoff.lean\#L145-L170}{joint bound} \\
 Example~\ref{ex:two} & \href{\revURL/Paper/Modes.lean\#L38-L43}{Quadratics} · \href{\gbURL/LDPoly/Poly.lean\#L188-L205}{monomials and center} \\
 \hline
 \end{tabular}
