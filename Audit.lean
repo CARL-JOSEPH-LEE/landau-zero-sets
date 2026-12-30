@@ -1,4 +1,4 @@
-import Paper.Restriction
+import Paper.States
 import Paper.Modes
 
 /-!
@@ -26,11 +26,12 @@ run_cmd do
     for ax in ← collectAxioms n do
       unless allowed.contains ax do throwError "Unexpected axiom {ax} in {n}"
       found := found.insert ax
-  unless mods.toList.length == 22 do throwError "Unexpected module count: {mods.toList}"
+  unless mods.toList.length == 23 do throwError "Unexpected module count: {mods.toList}"
   logInfo m!"Checked {decls.size} theorems in {mods.toList.length} modules. Axioms: {found.toList}"
 
 #print axioms Conjectures.PaperProblems.LandauCommonZeroRigidity
 #print axioms LandauJets.dimension_bound
 #print axioms LandauModes.criterion
+#print axioms LandauRestriction.common_zeros
 #print axioms LandauRestriction.dimension
 #print axioms LandauRestriction.circles

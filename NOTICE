@@ -8,7 +8,7 @@ Contributor: @carl-joseph-lee (Zhongshu Li)
 https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2256b64d1c6475185586228de0d05ad99de99207/lean/Conjectures/PaperProblems/LandauCommonZeroRigidity.lean
 https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/2256b64d1c6475185586228de0d05ad99de99207/lean/Conjectures/PaperProblems/LandauCommonZeroRigidity
 
-The three modules under Paper and the axiom audit accompany this article.
+The four modules under Paper and the axiom audit accompany this article.
 The manuscript gives the sources of the mathematical results used.
 Lean, Mathlib and their dependencies retain their own licenses.
 OpenAI Codex assisted with research, formalization and preparation of the text.
