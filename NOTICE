@@ -1,0 +1,14 @@
+Common Zeros of Planar Landau Eigenfunctions
+Copyright 2026 Zhongshu Li
+Licensed under the Apache License, Version 2.0.
+
+The 19 Lean files under Conjectures/PaperProblems are reproduced byte
+for byte from Goldbach Proofs (Apache-2.0).
+Contributor: @carl-joseph-lee (Zhongshu Li)
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2256b64d1c6475185586228de0d05ad99de99207/lean/Conjectures/PaperProblems/LandauCommonZeroRigidity.lean
+https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/2256b64d1c6475185586228de0d05ad99de99207/lean/Conjectures/PaperProblems/LandauCommonZeroRigidity
+
+The three modules under Paper and the axiom audit accompany this article.
+The manuscript gives the sources of the mathematical results used.
+Lean, Mathlib and their dependencies retain their own licenses.
+OpenAI Codex assisted with research, formalization and preparation of the text.

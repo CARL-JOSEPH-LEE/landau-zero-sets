@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "引用本项目时请注明作者、标题与所用提交。原始证明的出处见 NOTICE。"
+type: software
+title: "Common Zeros of Planar Landau Eigenfunctions"
+authors:
+  - family-names: "Li"
+    given-names: "Zhongshu"
+    orcid: "https://orcid.org/0009-0000-8241-0182"
+license: Apache-2.0
+repository-code: "https://github.com/CARL-JOSEPH-LEE/landau-zero-sets"
+keywords:
+  - Landau levels
+  - polyanalytic functions
+  - nodal sets
+  - Berezin-Toeplitz operators
+  - Lean
