@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,hyperref}
+\definecolor{link}{RGB}{0,0,145}
+\hypersetup{hypertexnames=false,unicode=true,colorlinks=true,allcolors=link,
+ pdfauthor={Zhongshu Li},pdftitle={Common Zeros of Planar Landau Eigenfunctions},
+ pdfsubject={Spectral theory and complex analysis},
+ pdfkeywords={Landau levels, Berezin-Toeplitz operators, polyanalytic functions, nodal sets},
+ pdflang={en},bookmarksopen=true,bookmarksnumbered=true}
+\setlength{\parindent}{16pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.075}
+\clubpenalty=9900\widowpenalty=9900\displaywidowpenalty=9800
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Hd}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N_0}
+\newcommand{\F}{\mathcal F_\alpha}\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H_q}\newcommand{\D}{\partial_z}
+\newcommand{\e}{\mathrm e}\newcommand{\dd}{\mathrm d}
+\newcommand{\conj}[1]{\overline{#1}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\refn}[1]{\unskip\nobreak\hspace{.06em}\textsuperscript{\normalfont\scriptsize\hyperlink{ref#1}{[#1]}}}
+\newcommand{\rootURL}{https://github.com/CARL-JOSEPH-LEE/landau-zero-sets}
+\newcommand{\revURL}{\rootURL/blob/3ec93abe1ceba82c1748fefc117af776d7a58db8}
+\newcommand{\gbURL}{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2256b64d1c6475185586228de0d05ad99de99207/lean/Conjectures/PaperProblems/LandauCommonZeroRigidity}
+\newcommand{\original}[2]{\href{https://ems.press/content/serial-article-files/33894\#page=#1}{#2}}
+\newcommand{\mainlean}[1]{\href{\gbURL.lean\#L19-L40}{#1}}
+
+\begin{document}
+\pdfbookmark[0]{Common Zeros of Planar Landau Eigenfunctions}{title}
+\begin{center}
+\vspace*{9pt}
+{\fontsize{18}{22}\selectfont Common Zeros of Planar Landau Eigenfunctions\par}
+\vspace{10pt}
+{\large\hypersetup{urlcolor=black}\href{https://orcid.org/0009-0000-8241-0182}{Zhongshu Li}\par}
+\vspace{2pt}
+{\normalsize\hypersetup{urlcolor=black}\href{https://www.goldbach.tech/}{Our Goldbach Community}\par}
+\end{center}
+\vspace{3pt}
+
+\begin{abstract}
+Suppose that \(n\) linearly independent eigenfunctions at the \(q\)-th planar Landau level have common zeros accumulating at a finite point. We prove that their common zero set consists of \(s\ge1\) concentric circles and finitely many other points, with \(n+s\le q+1\). After a magnetic translation, the corresponding entire functions are polynomials. For the Berezin--Toeplitz operator of a nonzero nonnegative \(L^p\) density, \(p>1\), on a \(C^{1,1}\) Jordan curve, the nullity is at most \(q\), even if the density vanishes on part of the curve. This answers a question of Behrndt, Holzmann, Lotoreichik and Raikov. The dimension bound follows from a local Taylor argument. The geometric conclusion rests on a constraint at infinity on the algebraic branches of the zero set. We formalize the {\hypersetup{urlcolor=black}\mainlean{common-zero theorem}} in Lean~4.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+How much of a curve must one observe to determine a state in a Landau level? At the lowest level, values on any set with a finite accumulation point suffice, by holomorphic uniqueness. At higher levels even a whole circle may fail to suffice. We show that the nonisolated common zeros form concentric circles. Each additional circle lowers by one the upper bound on the dimension of the space of states vanishing there.
+
+Fix \(b>0\). With \(z=x+iy\), let
+\[
+ H_0=\left(-i\nabla-\tfrac b2(-y,x)\right)^2,\qquad
+ \Lambda_q=b(2q+1),\qquad \HH=\ker(H_0-\Lambda_q)
+\]
+in \(L^2(\R^2)\), where \(q\in\N=\{0,1,\ldots\}\). We use the continuous representatives of the eigenfunctions. Write \(C(c,r)=\{z:|z-c|=r\}\).
+
+\begin{theorem}[Common zeros]\label{th:main}
+Let \(u_1,\ldots,u_n\in\HH\) be linearly independent over \(\C\), with \(n\ge1\). If their common zero set \(Z\) has an accumulation point in \(\C\), then
+\begin{equation}\label{eq:main}
+ Z=\bigcup_{r\in R} C(c,r)\ \cup\ T,\qquad n+|R|\le q+1,
+\end{equation}
+where \(c\in\C\), \(R\subset(0,\infty)\) is finite and nonempty, and \(T\) is a finite set disjoint from these circles.
+\end{theorem}
+
+The question that led to this result concerns a weight on a curve. Let \(\Gamma\) be a regular \(C^{1,1}\) Jordan curve with arclength \(\dd s\), and let \(0\le \upsilon\in L^p(\Gamma,\dd s)\), \(p>1\), be nonzero. The compression \(T_q(\upsilon\delta_\Gamma)\) on \(\HH\) has quadratic form
+\begin{equation}\label{eq:form}
+ \langle u,T_q(\upsilon\delta_\Gamma)u\rangle
+     =\int_\Gamma |u|^2\upsilon\,\dd s .
+\end{equation}
+In \original{10}{Remark~3.5, p.~1212}, Behrndt, Holzmann, Lotoreichik and Raikov\refn{1} ask whether its kernel is finite-dimensional. They note that for a density bounded below by a positive constant, finiteness follows from a magnetic Dirichlet problem on the interior of \(\Gamma\) (Behrndt, Exner, Holzmann and Lotoreichik,\refn{2} Lemma~3.7). That argument uses vanishing on the entire boundary. The support of \(\upsilon\,\dd s\) need not contain even one open arc.
+
+\begin{theorem}[Weighted restriction]\label{th:weighted}
+The nullity \(n\) of \(T_q(\upsilon\delta_\Gamma)\) is at most \(q\). If \(n>0\), the support of \(\upsilon\,\dd s\) lies on at most \(q+1-n\) concentric circles. Both statements hold for any nonzero finite positive Borel measure of compact support in the plane that gives zero mass to singletons.
+\end{theorem}
+
+In particular, when the weight has full support, a nontrivial kernel forces \(\Gamma\) itself to be a circle. Indeed, connectedness selects one circle, and no proper subset of a circle is a Jordan curve. With partial support it is the support alone that is constrained. Theorem~\ref{th:weighted} recovers the lowest-level and prescribed-circle bounds in Theorems~3.6 and~3.9 of the original paper.\refn{1}
+
+For the perturbed Hamiltonians \(H_{\pm\upsilon}=H_0\pm\upsilon\delta_\Gamma\) of that paper, \original{9}{Theorem~3.1(ii)} and Remark~3.2\refn{1} now give
+\[
+ \dim\ker(H_{\pm\upsilon}-\Lambda_q)\le n+n_q^\pm(\upsilon)<\infty .
+\]
+Here \(n_q^\pm(\upsilon)\) is the finite allowance in their theorem. Their part~(iii) identifies the kernels at sufficiently small coupling. The distinction matters even for a circle, where an attractive interaction can bring an additional state to the level.\refn{3}
+
+\section{The dimension bound}\label{sec:bound}
+
+Let \(\alpha=b/2\) and let \(\dd A\) be planar Lebesgue measure. Write
+\[
+ \F=\left\{F\text{ entire}:\int_\C |F(z)|^2\e^{-\alpha |z|^2}\,\dd A(z)<\infty\right\}.
+\]
+For any entire \(F\) put
+\begin{equation}\label{eq:A}
+ A_F(z,w)=\sum_{j=0}^q\binom qj(-\alpha w)^{q-j}F^{(j)}(z),
+ \qquad \LL F(z)=A_F(z,\bar z).
+\end{equation}
+The variable \(w\) is independent of \(z\). The creation-operator formula in \original{13}{(4.1), (4.4)--(4.5) and p.~1216} of Behrndt et al.\refn{1} identifies \(\F\) linearly with \(\HH\) by
+\begin{equation}\label{eq:state}
+ u_F(z)=\e^{-\alpha |z|^2/2}\LL F(z).
+\end{equation}
+We absorb the constant \((-2i)^q\) into \(F\). Injectivity also follows by applying \(\partial_{\bar z}^{\,q}\) to \(\LL F\), which gives \((-\alpha)^q q!F\).
+
+Let \(\mu\) be a measure as in Theorem~\ref{th:weighted} and \(E=\supp\mu\). Replacing \(\upsilon\,\dd s\) in \eqref{eq:form} by \(\dd\mu\) defines a bounded form. Indeed, restriction from \(\HH\) to \(C(E)\) is bounded by the local interior estimates for \(H_0-\Lambda_q\) and Sobolev embedding, applied on a disk containing \(E\) in its interior. By positivity and continuity,
+\begin{equation}\label{eq:ker}
+ u_F\in\ker T_q(\mu)\quad\Longleftrightarrow\quad
+            \LL F(z)=0\quad(z\in E).
+\end{equation}
+Indeed, a continuous function with zero squared norm in \(L^2(\mu)\) vanishes on the support. Conversely, vanishing there makes every mixed integral zero. For curve measures this is the support criterion of (2.11)--(2.12) and (2.16) in the original paper.\refn{1}
+
+\begin{lemma}[Taylor uniqueness]\label{lem:jet}
+Let \(p\) be a finite accumulation point of \(S\subset\C\). Suppose the coefficients \(a_j\), \(0\le j<q\), are bounded on \(S\) near \(p\), possibly excluding \(p\). On the space of entire solutions of
+\[
+ F^{(q)}(z)+\sum_{j<q}a_j(z)F^{(j)}(z)=0\qquad(z\in S)
+\]
+the map \(F\mapsto(F^{(j)}(p)/j!)_{j<q}\) is injective.
+\end{lemma}
+
+\begin{proof}
+A nonzero function in the kernel has order \(m\ge q\) at \(p\). Divide the equation by \((z-p)^{m-q}\) and let \(z\to p\) through \(S\setminus\{p\}\). The leading derivative gives a nonzero limit and each other term is \(O(|z-p|^{q-j})\). This also handles \(q=0\).
+\end{proof}
+
+The nonempty set \(E\) has no isolated point, since \(\mu\) has no atoms. Taking \(S=E\) and the coefficients in \eqref{eq:A} proves the bound \(n\le q\) in Theorem~\ref{th:weighted}. For the dimension alone one could also observe that the Wronskian of any \(q+1\) solutions vanishes on \(E\), hence identically, and apply the classical analytic Wronskian criterion.\refn{4} The Taylor argument specifies which data determine each solution.
+
+\Hd{The geometric problem.}The expression \(\LL F\) is polyanalytic, a polynomial in \(\bar z\) with entire coefficients. Even \(x^2+2y^2-1\) is polyanalytic and vanishes on an ellipse. Balk and Zuev\refn{5} show in \S5 how nonisolated zeros give a real polynomial factor. For nonzero entire bianalytic functions the line and circle alternatives are classical (Balk,\refn{6} \S2). Another theorem of Balk, discussed by Gr\"ochenig, Jaming and Malinnikova,\refn{7} starts with a bounded zero set. Here boundedness is a conclusion. What distinguishes \eqref{eq:A} is that a single entire function generates all its coefficients.
+
+We prove the following stronger version of Theorem~\ref{th:main}. A convergent sequence of distinct zeros gives an algebraic curve. A restriction on its leading terms forces a circle or a line. Square integrability rules out the line.
+
+\begin{theorem}[Entire-function form]\label{th:entire}
+Let \(F_1,\ldots,F_n\), \(n\ge1\), be independent entire functions, one or more in \(\F\). If the common zeros of the \(\LL F_i\) accumulate in \(\C\), the conclusion of Theorem~\ref{th:main} holds. For the same \(c\) there are nonzero polynomials \(P_i\) with
+\begin{equation}\label{eq:center}
+ \e^{-\alpha\bar c z}F_i(c+z)=P_i(z).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Deduction of Theorems~\ref{th:main} and~\ref{th:weighted}]
+For the first use \eqref{eq:state}. For the support assertion of the second, take a basis of the kernel when \(n>0\). Its common zero set contains \(E\) by \eqref{eq:ker}. No point of \(E\) can belong to the finite exceptional set, whose points are isolated in that zero set.
+\end{proof}
+
+\section{From accumulating zeros to an algebraic curve}\label{sec:curve}
+
+Fix one nonzero entire \(F\). Assume that \(\LL F\) has distinct zeros tending to a point of \(\C\), so \(q\ge1\). Write
+\[
+ A=A_F,\qquad B(z,w)=\conj{A(\bar w,\bar z)}.
+\]
+These are entire in two variables. The first is polynomial in \(w\), the second in \(z\). Both vanish at the corresponding points \((z,\bar z)\).
+
+\begin{lemma}[A common branch]\label{lem:branch}
+A subsequence of these points lies on a holomorphic graph \(w=w(z)\) near the limit on which both \(A\) and \(B\) vanish identically.
+\end{lemma}
+
+\begin{proof}
+For \(p\in\C\) and \(|\eta|=1\), set
+\[
+ G(z)=M(z)F(p+\eta z),\qquad
+ M(z)=\exp(-\alpha\bar p\eta z-\alpha|p|^2/2).
+\]
+The product rule gives
+\begin{equation}\label{eq:shift}
+ A_G(z,w)=M(z)\eta^q A_F(p+\eta z,\bar p+\bar\eta w).
+\end{equation}
+This change preserves the Gaussian norm by substitution. We may therefore take the limit to be zero, dropping any zero term of the sequence.
+
+Write \(F(z)=\sum_{k\ge0}c_kz^k\) and substitute \(w=zu\). In \(A(z,zu)\) the contribution of \(c_k\ne0\) at derivative order \(j\le\min(k,q)\) has power \(k+q-2j\) of \(z\). Its smallest power is \(|k-q|\), attained just once. On the sequence, \(u=\bar z/z\) has modulus one.
+
+Among occupied indices below \(q\), let \(\ell\) be the largest, and among those at least \(q\), let \(h\) be the smallest. The two possible leading terms are
+\[
+ z^{q-\ell}\binom q\ell(-\alpha)^{q-\ell}\ell!\,c_\ell u^{q-\ell},
+ \qquad z^{h-q}\frac{h!}{(h-q)!}c_h .
+\]
+If either group were absent, or the exponents differed, the first nonzero coefficient would be bounded away from zero on \(|u|=1\). The series converges locally uniformly for bounded \(u\), so this is impossible. Thus \(a=q-\ell=h-q>0\). Dividing by \(z^a\) gives a holomorphic function with value \(Cu^a+D\) at \(z=0\), where \(CD\ne0\).
+
+Pass to a subsequence on which \(u\) converges. Its limit is a simple root of \(Cu^a+D\). By the implicit function theorem the subsequence lies on one branch \(u=u(z)\). Along \(w(z)=zu(z)\), the identity theorem now gives the assertion for both functions.
+\end{proof}
+
+\begin{lemma}[Algebraic component]\label{lem:component}
+There is an irreducible \(H\in\C[z,w]\) through infinitely many points of the subsequence, of degree \(d\) in each variable, \(1\le d\le q\), such that
+\begin{equation}\label{eq:reflect}
+ \conj{H(\bar w,\bar z)}=\kappa H(z,w)\quad(\kappa\ne0).
+\end{equation}
+At each \(z\) where its leading coefficient in \(w\) is nonzero, \(H(z,\cdot)\) divides \(A(z,\cdot)\).
+\end{lemma}
+
+\begin{proof}
+Over the fraction field of entire functions, take the monic square-free part \(D\) of \(A\) in \(w\). Outside a closed discrete set of \(z\)-values the roots of \(D\) are simple and are exactly the distinct roots of \(A\). Indeed \(D\mid A\), \(A\mid D^q\) over the field, and the discriminant of \(D\) is nonzero. Exclude poles in these identities, zeros of the discriminant and zeros of \(F\).
+
+Choose \(t\) with \(F(\bar t)\ne0\), and further delete the zeros of the degree-\(q\) polynomial \(b_t(z)=B(z,t)\). In the remaining open set \(U\), any segment can be detoured around the finitely many deleted points it meets. Thus \(U\) is connected. Locally on \(U\) list the roots of \(D\) holomorphically. Keep those branches \(w_i\) for which \(B(z,w_i(z))\) vanishes identically. Simple-root uniqueness and the identity theorem make the selection consistent up to permutation. Its size \(e\) is constant and positive by Lemma~\ref{lem:branch}. The tail of the subsequence lies on these branches over \(U\).
+
+For the selected roots put \(d_i=b_t(z)/(w_i-t)\). The denominator cannot vanish on \(U\). Uniformly in the branches,
+\[
+ |d_i|\le C(1+|z|)^q .
+\]
+For \(|w_i-t|\ge1\) this follows directly. Otherwise replace the numerator by \(B(z,t)-B(z,w_i)\) and bound the derivatives of the coefficients of \(B\), viewed as a polynomial in \(z\), on the closed unit disk about \(t\).
+
+The elementary symmetric functions of the \(d_i\) are holomorphic on \(U\), with removable singularities and polynomial growth. By Cauchy's inequalities they are polynomials. Hence
+\[
+ G(z,w)=\prod_{i=1}^e\bigl(b_t(z)-d_i(w-t)\bigr)
+\]
+is a polynomial in both variables. It is nonzero at \(w=t\) on \(U\), and its simple roots there are exactly the selected roots. Pick an irreducible factor \(H\) containing infinitely many of the diagonal points. It depends on both variables since both coordinates take infinitely many values. Its reflection has the same infinite set of zeros in common with it. Two relatively prime plane polynomials have only finitely many common zeros, by elimination. This gives \eqref{eq:reflect} and equality of the degrees.
+
+On \(U\) the divisibility follows from the simple roots of \(G\). After normalization of \(H\) to be monic in \(w\), the coefficients of the remainder of \(A\) are holomorphic wherever the normalization is defined. They vanish there by density.
+\end{proof}
+
+\section{Why the limiting roots coincide}\label{sec:limit}
+
+Roots may coalesce under rescaling. We therefore differentiate polynomial remainders, which vary holomorphically through a collision.
+
+\begin{lemma}[One limiting root]\label{lem:limit}
+Write \(P(z,w)\) for the monic normalization of \(H\) in \(w\). Take a sequence of positive \(L\to\infty\) with \(F(L)\ne0\), and choose \(s=s_L\ge1\) and \(a=a_L\in\C\). Set
+\[
+ z_L(y)=L+\frac{y}{\alpha s},\qquad
+ Q_L(y,X)=s^{-d}P(z_L(y),a+sX).
+\]
+If the coefficients of \(Q_L\) converge locally uniformly near \(y=0\) to those of a fixed polynomial \(Q(X)\), then \(Q=(X-\lambda)^d\) for some \(\lambda\in\C\).
+\end{lemma}
+
+\begin{proof}
+Put \(g_L(y)=\exp(-ay/s)F(z_L(y))\). Holding \(X\) fixed gives
+\[
+ \sum_{j=0}^q\binom qj(-X)^{q-j}g_L^{(j)}(y)
+ =(\alpha s)^{-q}\e^{-ay/s} A(z_L(y),a+sX).
+\]
+By Lemma~\ref{lem:component} this is divisible by \(Q_L(y,X)\) for all large \(L\) and \(y\) near zero. Denote the remainder of \((-X)^{q-j}\) modulo \(Q_L\) by \(T_{L,j}\). Thus
+\begin{equation}\label{eq:rem}
+ \sum_{j=0}^q\binom qj T_{L,j}(y,X)g_L^{(j)}(y)=0 .
+\end{equation}
+Monic division expresses each remainder coefficient as a polynomial in the divisor coefficients. Therefore \(T_{L,j}\) converges coefficientwise, locally uniformly, to the remainder modulo \(Q\). Every positive-order \(y\)-derivative at zero tends to zero by Cauchy's inequalities.
+
+Normalize the vector \((g_L^{(i)}(0))_{0\le i<2q}\) by its Euclidean norm, which is nonzero since \(g_L(0)=F(L)\). Pass to a subsequence with unit limit \(v\). Differentiate \eqref{eq:rem} \(k\) times at zero for \(0\le k<q\) and divide by the same norm. The highest derivative of \(g_L\) used is of order \(2q-1\). Terms with a derivative on \(T_{L,j}\) disappear in the limit. Consequently
+\[
+ Q(X)\ \bigm|\ \sum_{j=0}^q\binom qj(-X)^{q-j}v_{j+k}
+ \qquad (0\le k<q).
+\]
+For any root \(\lambda\) of \(Q\), the linear functional \(Y^i\mapsto v_i\) on \(\C[Y]_{<2q}\) thus annihilates
+\[
+ (Y-\lambda)^q\,\C[Y]_{<q}.
+\]
+Two distinct roots would give two \(q\)-dimensional subspaces with zero intersection, by coprimality and the degree bound. Their sum would be the whole space, contradicting \(v\ne0\).
+\end{proof}
+
+\begin{prop}[Circle or line]\label{prop:shape}
+Infinitely many of the selected zeros lie on one circle of positive radius or on one straight line.
+\end{prop}
+
+\begin{proof}
+Write \(H=\sum_{i,j=0}^d h_{ij}z^iw^j\), and let \(m\) be the degree in \(z\) of the coefficient of \(w^d\). By \eqref{eq:reflect} the array of nonzero coefficients is symmetric about its diagonal. In particular \(h_{md}h_{dm}\ne0\). A sequence \(L\) as in Lemma~\ref{lem:limit} exists since \(F\) has isolated zeros.
+
+\Hd{Case \(m=d\).}With \(s=1\) and \(a=0\) the limiting polynomial is \(h_{dd}^{-1}\sum_j h_{dj}X^j\). Thus the coefficient of \(z^d\) is \(h_{dd}(w-\beta)^d\) for some \(\beta\). By reflection the coefficient of \(w^d\) is \(h_{dd}(z-p)^d\), where \(p=\bar\beta\). As \(|z|\to\infty\) all roots \(w\) tend uniformly to \(\beta\). Indeed, the monic coefficients converge in every direction, so the roots stay bounded and every cluster value equals \(\beta\).
+
+Near \(p\), factoring off the order of \(F\) gives
+\(F^{(j)}(z)/F(z)=O(|z-p|^{-j})\). In \(A(z,w)\) put \(w=W/(z-p)\) and multiply by \((z-p)^q/((-\alpha)^q F(z))\). The result is monic in \(W\) with bounded coefficients on a punctured disk. By divisibility and the monic root bound,
+\[
+ |(z-p)w|\le C \qquad (H(z,w)=0,\ 0<|z-p|\ll1).
+\]
+For large \(|z|\), the pair \((\bar w,\bar z)\) is also on the curve and \(\bar w\to p\). The same bound gives \(|z||w-\beta|\le C\), trivially also when \(w=\beta\).
+
+Consider the \(d\) quantities \((z-p)(w-\beta)\) over the roots, counted with multiplicity. Their elementary symmetric functions are rational in \(z\), regular off \(p\), bounded near \(p\) and bounded at infinity. They are constant, so the quantities are roots of a fixed monic polynomial. On the diagonal the quantities equal \(|z-p|^2\), so one positive radius occurs infinitely often.
+
+\Hd{Case \(m<d\).}Define
+\[
+ \rho=\max_{\substack{h_{ij}\ne0\\ j<d}}\frac{i-m}{d-j}.
+\]
+The term \((d,m)\) gives \(\rho\ge1\). Take \(s=L^\rho\), \(a=0\). Since \(z_L(y)/L\to1\) locally uniformly, the limit in Lemma~\ref{lem:limit} is
+\[
+ Q(X)=h_{md}^{-1}\!\!\sum_{i+\rho j=m+\rho d} h_{ij}X^j .
+\]
+At least one lower term survives. Therefore \(Q=(X-\lambda)^d\) with \(\lambda\ne0\), and its constant term forces \(m+\rho d\le d\). It follows that \(m=0\) and \(\rho=1\).
+
+Now \(P\) has polynomial coefficients. The mean \(M(z)\) of its roots is affine since the coefficient of \(w^{d-1}\) has degree at most one. Write
+\[
+ P(z,M(z)+X)=X^d+\sum_{j=2}^d b_j(z)X^{d-j}.
+\]
+If some \(b_j\) is nonconstant, take
+\(\sigma=\max_{b_j\ne0}\deg(b_j)/j>0\), \(s=L^\sigma\) and \(a=M(L)\). The shift \((M(L)-M(z_L(y)))/s\) is \(O(|y|/s^2)\). The limiting monic polynomial thus has zero coefficient of \(X^{d-1}\) but a nonzero lower coefficient. This contradicts Lemma~\ref{lem:limit}.
+
+All \(b_j\) are constant, so infinitely many diagonal points satisfy one equation \(\bar z=Az+B_0\) with fixed complex coefficients. Subtracting two such equations gives \(|A|=1\), and translation by one solution reduces the equation to \(\bar z=Az\), a line.
+\end{proof}
+
+\section{From one circle to the whole zero set}\label{sec:circles}
+
+\begin{lemma}[Exclusion of a line]\label{lem:line}
+If \(F\in\F\) and \(\LL F\) has zeros on a line accumulating at a finite point, then \(F=0\).
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:shift} to take the line to the real axis. The entire function \(A_F(z,z)\) vanishes identically. With \(g(z)=\e^{-\alpha z^2/2}F(z)\) and \([h^q]\) denoting coefficient extraction, we have
+\[
+ A_F(z,z)=q![h^q]\e^{-\alpha zh}F(z+h)
+ =\e^{\alpha z^2/2} q![h^q]\e^{\alpha h^2/2}g(z+h).
+\]
+Thus \(p(\D)g=0\) for the monic polynomial \(p(X)=q![h^q]\exp(hX+\alpha h^2/2)\).
+
+On \(|\operatorname{Im}z|\le1\) we have \(|g(z)|^2\le\e^{2\alpha}|F(z)|^2\e^{-\alpha |z|^2}\). Orthogonality of Taylor monomials on the unit disk about \(x\in\R\) gives
+\[
+ |g^{(j)}(x)|^2\le \frac{(j+1)(j!)^2}{\pi}
+             \int_{|z-x|<1}|g(z)|^2\,\dd A(z).
+\]
+Hence every derivative tends to zero as \(x\to\pm\infty\). Factor \(p(X)=\prod_{j=1}^q(X-\lambda_j)\). Starting with \(g_0=g\), set \(g_j=(\D-\lambda_j)g_{j-1}\). Then \(g_q=0\). If \(g_j=0\), the preceding function is a constant times \(\e^{\lambda_j z}\). Decay at both real ends forces that constant to vanish. Backward induction gives \(g=0\).
+\end{proof}
+
+\begin{lemma}[Modes on a circle]\label{lem:mode}
+Let \(F\) be entire and \(J(z)=\e^{-\alpha\bar c z}F(c+z)=\sum_{k\ge0}a_k z^k\). For \(r>0\), vanishing of \(\LL F\) at infinitely many points of \(C(c,r)\) is equivalent to
+\begin{equation}\label{eq:mode}
+ a_k\ne0\ \Longrightarrow\ D_q(k,\alpha r^2)=0,\qquad
+ D_q(X,t)=\sum_{j=0}^q\binom qj(-t)^{q-j}\fall{X}{j},
+\end{equation}
+where \(\fall{X}{j}=\prod_{\nu=0}^{j-1}(X-\nu)\). In that case \(J\) is a polynomial and the entire circle consists of zeros.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:shift} we may work with \(J\) at center zero. On the circle \(\bar z=r^2/z\). The expression
+\begin{equation}\label{eq:radial}
+ z^q A_J(z,r^2/z)=\sum_{k\ge0} a_k D_q(k,\alpha r^2) z^k
+\end{equation}
+extends through zero to an entire function. An infinite subset of a circle has an accumulation point, so the identity theorem gives \eqref{eq:mode}, and the converse follows from \eqref{eq:radial}. For fixed \(t\), \(D_q(X,t)\) is monic of degree \(q\) in \(X\).
+\end{proof}
+
+The identity \(D_q(k,t)=q!L_q^{(k-q)}(t)\) follows from the binomial expansion of the generalized Laguerre polynomial. This is the circle test of Behrndt et al.,\refn{1} \original{26}{(5.50)--(5.51)}, in Taylor coordinates. For several concentric circles one simply retains the indices passing every test. The remaining issue is that isolated zeros could, in principle, escape to infinity.
+
+\begin{lemma}[Finite exceptions]\label{lem:finite}
+If \(J\ne0\) is a polynomial, all nonzero zeros of \(\LL J\) have just finitely many moduli. On each such circle the zero set is finite or is the whole circle.
+\end{lemma}
+
+\begin{proof}
+Write \(J=\sum_{k=0}^d a_k z^k\) with \(a_d\ne0\). With \(u\) the inverse squared radius, put
+\[
+ B_k(u)=a_k u^q D_q(k,\alpha/u),\qquad B_k(0)=a_k(-\alpha)^q .
+\]
+If \(z\ne0\) and \(\LL J(z)=0\), set \(u=|z|^{-2}\). By \eqref{eq:radial}, \(z\) is a common root in \(X\) of the two polynomials
+\[
+ U(u,X)=\sum_{k=0}^d B_k(u)X^k,\qquad
+ V(u,X)=\sum_{k=0}^d \conj{B_k(\bar u)}(u X)^{d-k}.
+\]
+Indeed, conjugate \(U(u,z)=0\), use \(\bar z=1/(uz)\) and multiply by \((uz)^d\). The resultant in \(X\) vanishes at every such \(u\). Take degree bounds \(d,d+1\) in the Sylvester determinant, so that the argument includes \(d=0\). At \(u=0\), \(U\) has leading coefficient \(b_*=B_d(0)\) and \(V\) is the constant \(\bar b_*\). The determinant there is \(b_*^{d+1}\bar b_*^{\,d}\ne0\). Thus only finitely many \(u\) occur. Lemma~\ref{lem:mode} gives the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:entire}]
+Choose a member \(F_i\in\F\). It is nonzero by independence. Proposition~\ref{prop:shape} and Lemma~\ref{lem:line}, applied to its accumulating zeros, give infinitely many on one circle \(C(c,r)\). By Lemma~\ref{lem:mode} its centered function is a polynomial. Lemma~\ref{lem:finite} now puts all its zeros, apart from the possible center, on finitely many concentric circles.
+
+Retain just the radii \(R\) on which the \emph{common} zero set is infinite. At least one survives. Applying Lemma~\ref{lem:mode} to every member gives full common circles and \eqref{eq:center}. All remaining common zeros form a finite set.
+
+It remains to count. Let \(K\) be the set of nonnegative integers \(k\) with \(D_q(k,\alpha r^2)=0\) for every \(r\in R\), and put \(m=|K|\). We have \(m\le q\) by any one test. The map in \eqref{eq:center} is linear and injective, so \(n\le m\). The \(m\) polynomials \(D_q(k,t)\), \(k\in K\), are linearly independent in \(t\). Indeed their coefficients at \(t^{q-j}\), \(0\le j<m\), form a Vandermonde matrix in the monic falling-factorial basis, up to nonzero column factors. Each polynomial is divisible by
+\[
+ \prod_{r\in R}(t-\alpha r^2).
+\]
+The factors are distinct, and the space of such multiples of degree at most \(q\) has dimension \(q+1-|R|\). Hence \(n+|R|\le m+|R|\le q+1\).
+\end{proof}
+
+\begin{example}\label{ex:two}
+For \(q=2\) and \(\alpha=1\), both ways of attaining \(n+|R|=3\) occur. The single input \(z^2\) gives two circles since \(D_2(2,t)=(t-2)^2-2\). The independent inputs \(z,z^4\) give just one common circle, of radius \(\sqrt2\), since
+\[
+ D_2(1,t)=t(t-2),\qquad D_2(4,t)=(t-2)(t-6).
+\]
+Their common zero set also contains the isolated point \(0\), as one sees from \eqref{eq:A}. Thus the finite set in Theorem~\ref{th:main} cannot simply be omitted.
+\end{example}
+
+\section{Formal proofs}\label{sec:lean}
+
+The Lean~4 sources use Mathlib with a locked dependency manifest. The \mainlean{Goldbach theorem} gives Theorem~\ref{th:entire} with one Gaussian norm assumption. The links below point to the original files or to the accompanying proofs for this paper.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}l@{\qquad}l@{}}
+\hline
+\textbf{Statement} & \textbf{Lean proofs}\\
+\hline
+Theorem~\ref{th:main} & \href{\revURL/Paper/States.lean\#L15-L31}{Linear realization} · \href{\revURL/Paper/States.lean\#L35-L59}{common zeros} \\
+Theorem~\ref{th:weighted} & \href{\revURL/Paper/Restriction.lean\#L47-L76}{Kernel} · \href{\revURL/Paper/Restriction.lean\#L78-L89}{dimension} · \href{\revURL/Paper/Restriction.lean\#L92-L124}{support} \\
+Theorem~\ref{th:entire} & \href{\gbURL.lean\#L19-L40}{Entire form} · \href{\gbURL/LandauLimit/Rigidity.lean\#L14-L33}{proof} \\
+Lemma~\ref{lem:jet} & \href{\revURL/Paper/Bound.lean\#L46-L90}{Order} · \href{\revURL/Paper/Bound.lean\#L128-L144}{jets} · \href{\revURL/Paper/Bound.lean\#L168-L178}{specialization} \\
+Lemma~\ref{lem:branch} & \href{\gbURL/LDGerm/LDGerm.lean\#L351-L360}{Taylor balance} · \href{\gbURL/LDGerm/LDGerm.lean\#L497-L531}{common germ} \\
+Lemma~\ref{lem:component} & \href{\gbURL/LDGrowth/GluedBranches.lean\#L1142-L1162}{Gluing} · \href{\gbURL/LDReflect/Reflection.lean\#L258-L278}{reflection} · \href{\gbURL/LDImplicit/Implicit.lean\#L232-L242}{divisibility} \\
+Lemma~\ref{lem:limit} & \href{\gbURL/LandauLimit/Jet.lean\#L366-L390}{Limiting jets} · \href{\gbURL/LandauLimit/Jet.lean\#L464-L483}{rescaling} · \href{\gbURL/LandauLimit/Collapse.lean\#L48-L77}{leading terms} \\
+Proposition~\ref{prop:shape} & \href{\gbURL/LDReflect/Dichotomy.lean\#L86-L98}{Dichotomy} · \href{\gbURL/LDRegular/Regular.lean\#L231-L244}{root bounds} · \href{\gbURL/LDShape/Shape.lean\#L210-L223}{circle} · \href{\gbURL/LandauLimit/Circle.lean\#L18-L49}{assembly} \\
+Lemma~\ref{lem:line} & \href{\gbURL/LDLine/LDLine.lean\#L160-L189}{ODE} · \href{\gbURL/LDLine/LDLine.lean\#L360-L377}{decay} · \href{\gbURL/LDLine/LDLine.lean\#L445-L456}{exclusion} \\
+Lemma~\ref{lem:mode} & \href{\gbURL/LDPoly/Poly.lean\#L93-L102}{Continuation} · \href{\gbURL/LDPoly/Poly.lean\#L223-L232}{modes} · \href{\revURL/Paper/Modes.lean\#L13-L35}{joint test} \\
+Lemma~\ref{lem:finite} & \href{\gbURL/LDPoly/Poly.lean\#L432-L455}{Resultant} · \href{\gbURL/LDPoly/Poly.lean\#L506-L541}{radii} · \href{\gbURL/LDPoly/Poly.lean\#L568-L598}{cover} \\
+Bound~\eqref{eq:main} & \href{\gbURL/LandauLimit/Common.lean\#L31-L53}{Family} · \href{\gbURL/LDConstraints/Tradeoff.lean\#L92-L106}{rank} · \href{\gbURL/LDConstraints/Tradeoff.lean\#L145-L170}{joint bound} \\
+Example~\ref{ex:two} & \href{\revURL/Paper/Modes.lean\#L38-L43}{Quadratics} · \href{\gbURL/LDPoly/Poly.lean\#L188-L205}{monomials and center} \\
+\hline
+\end{tabular}
+\end{center}
+
+\Hd{Scope.}Theorem~\ref{th:main} is checked for states given by \eqref{eq:state}. For Theorem~\ref{th:weighted}, the formal inputs are an injective linear representation by entire functions and the \href{\revURL/Paper/Restriction.lean\#L20-L45}{polarized form} of \eqref{eq:form}. The support conclusion also assumes that every represented input belongs to \(\F\). Theorem~\ref{th:entire} requires this of just one input. The example links verify the identities used in the calculation.
+
+\newpage
+\noindent The identification of the free level with \eqref{eq:state}, boundedness of the restriction form and the finite excess for \(H_{\pm\upsilon}\) are analytical inputs, outside the formalization.
+
+\Hd{Reproduction.}In the \href{\rootURL/tree/3ec93abe1ceba82c1748fefc117af776d7a58db8}{proof repository}, run \texttt{lake build} followed by \texttt{lake env lean Audit.lean}. The \href{\revURL/Audit.lean\#L1-L37}{audit} of the local proof modules finds only propositional extensionality, classical choice and quotient soundness.
+
+\Hd{Acknowledgments.}I thank \href{https://www.goldbach.tech/}{Our Goldbach Community} for supporting the verification and public archiving of the proofs, and the Lean and Mathlib contributors for their libraries. The question and the circular calculation of Behrndt, Holzmann, Lotoreichik and Raikov motivated this work.
+
+\Hd{Use of AI.}OpenAI Codex was used extensively in the mathematical research, literature search, Lean formalization, drafting and review of this manuscript.
+
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{9}
+\bibitem{r1}\hypertarget{ref1}{}J. Behrndt, M. Holzmann, V. Lotoreichik and G. Raikov.
+\href{https://doi.org/10.4171/JST/422}{The fate of Landau levels under \(\delta\)-interactions}.
+\emph{J. Spectr. Theory} \textbf{12} (2022), 1203--1234.
+
+\bibitem{r2}\hypertarget{ref2}{}J. Behrndt, P. Exner, M. Holzmann and V. Lotoreichik.
+\href{https://doi.org/10.1142/S0129055X20500105}{The Landau Hamiltonian with \(\delta\)-potentials supported on curves}.
+\emph{Rev. Math. Phys.} \textbf{32} (2020), 2050010.
+
+\bibitem{r3}\hypertarget{ref3}{}M. Kaminaga.
+\href{https://doi.org/10.1088/1402-4896/aecd2e}{Landau-level splitting by a circular \(\delta\) interaction: boundary overlap and the hard-wall crossover}.
+\emph{Phys. Scr.} \textbf{101} (2026), 505404. See also \href{https://arxiv.org/pdf/2509.08377v3\#page=15}{arXiv:2509.08377v3, \S7}.
+
+\bibitem{r4}\hypertarget{ref4}{}A. Bostan and P. Dumas.
+\href{https://doi.org/10.4169/000298910X515785}{Wronskians and linear independence}.
+\emph{Amer. Math. Monthly} \textbf{117} (2010), 722--727.
+
+\bibitem{r5}\hypertarget{ref5}{}M. B. Balk and M. F. Zuev.
+\href{https://doi.org/10.1070/RM1970v025n05ABEH003796}{On polyanalytic functions}.
+\emph{Russian Math. Surveys} \textbf{25} (1970), no.~5, 201--223.
+
+\bibitem{r6}\hypertarget{ref6}{}M. B. Balk.
+\href{https://www.mathnet.ru/eng/intf212}{Polyanalytic functions and their generalizations} (in Russian).
+In \emph{Complex Analysis. One Variable~1}, Itogi Nauki i Tekhniki, Ser. Sovrem. Probl. Mat. Fund. Napr. \textbf{85}, VINITI, Moscow, 1991, 187--246.
+
+\bibitem{r7}\hypertarget{ref7}{}K. Gr\"ochenig, P. Jaming and E. Malinnikova.
+\href{https://doi.org/10.1007/s13163-019-00335-w}{Zeros of the Wigner distribution and the short-time Fourier transform}.
+\emph{Rev. Mat. Complut.} \textbf{33} (2020), 723--744. See \href{https://arxiv.org/pdf/1811.03937\#page=12}{\S6}.
+\end{thebibliography}
+\end{document}
