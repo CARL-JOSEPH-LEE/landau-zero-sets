@@ -6,7 +6,9 @@
 
 哪些曲线会让观测失效？本文证明，**只要零点在平面内有聚点，所有非孤立零点就恰好组成有限条同心圆，余下的零点也只有有限个。**
 
-**Hexagon 英文预印本**　[Common Zeros of Planar Landau Eigenfunctions](https://hexagonmath.org/2612.11730v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.11730v1)
+**Hexagon 英文预印本**　[Common Zeros of Planar Landau Eigenfunctions](https://hexagonmath.org/2612.11730v1)
+
+[Zhongshu Li](https://hexagonmath.org/users/user_abbd0e08-0f77-45cf-b74a-f015d55821b1) · 2612.11730v1 · [阅读 PDF（10 页）](https://hexagonmath.org/pdf/2612.11730v1) · [下载 LaTeX 源码](https://hexagonmath.org/src/2612.11730v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.11730v1) · [引用信息](CITATION.cff)
 
 [仓库版 PDF](manuscript/main.pdf) · [论文源码](manuscript/main.tex) · [原问题，第 1212 页](https://ems.press/content/serial-article-files/33894#page=10) · [原始形式化证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2256b64d1c6475185586228de0d05ad99de99207/lean/Conjectures/PaperProblems/LandauCommonZeroRigidity.lean#L19-L40)
 
@@ -88,8 +90,8 @@ lake env lean Audit.lean
 
 [Zhongshu Li](https://orcid.org/0009-0000-8241-0182) · [我们的哥德巴赫社区](https://www.goldbach.tech/)
 
-论文于 2026 年 12 月 30 日在 Hexagon 公开，预印本编号为 [2612.11730v1](https://hexagonmath.org/2612.11730v1)。
+该预印本于 2026 年 12 月 30 日在 Hexagon 公开，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。仓库代码采用 [Apache 2.0](LICENSE) 许可。引用 Lean 证明时请注明所用的提交哈希。
 
 感谢社区提供公开验证与存档，感谢 Lean 和数学库的贡献者。研究、文献检索、证明形式化、写作及审稿广泛使用了 OpenAI Codex。
 
-[引用信息](CITATION.cff) · [来源说明](NOTICE) · [许可协议](LICENSE)
+原始证明和配套代码的出处见[来源说明](NOTICE)。

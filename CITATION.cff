@@ -16,3 +16,18 @@ keywords:
   - nodal sets
   - Berezin-Toeplitz operators
   - Lean
+preferred-citation:
+  type: report
+  title: "Common Zeros of Planar Landau Eigenfunctions"
+  authors:
+    - family-names: Li
+      given-names: Zhongshu
+      orcid: "https://orcid.org/0009-0000-8241-0182"
+  year: 2026
+  date-published: "2026-12-30"
+  institution:
+    name: "Hexagon"
+  number: "2612.11730v1"
+  url: "https://hexagonmath.org/2612.11730v1"
+  license: CC-BY-4.0
+  notes: "Hexagon preprint, version 1. Lean 4 proofs are available in the accompanying repository."
