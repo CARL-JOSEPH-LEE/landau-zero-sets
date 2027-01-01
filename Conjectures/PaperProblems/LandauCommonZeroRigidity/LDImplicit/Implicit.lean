@@ -1,9 +1,14 @@
-import Mathlib
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDGerm.LDGerm
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDGrowth.GluedBranches
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Reflection
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.MonicLimit
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDGerm.LDGerm
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDGrowth.GluedBranches
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Reflection
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.MonicLimit
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
+
+@[expose] public section
 
 /-!
 # From an accumulating Landau diagonal to a reflected component

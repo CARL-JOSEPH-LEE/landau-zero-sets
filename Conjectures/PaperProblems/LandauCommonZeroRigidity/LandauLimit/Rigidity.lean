@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Circle
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Common
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDConstraints.Tradeoff
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Circle
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Common
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDConstraints.Tradeoff
+
+@[expose] public section
 
 noncomputable section
 namespace LandauCircle

@@ -1,7 +1,12 @@
-import Mathlib
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Reflection
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Unbounded
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Scaling
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Reflection
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Unbounded
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Scaling
+
+@[expose] public section
 
 /-! Assemble after LDReflect.Reflection, LDReflect.Unbounded and
 LandauLimit.Scaling through LandauScale.exists_weights. The sole

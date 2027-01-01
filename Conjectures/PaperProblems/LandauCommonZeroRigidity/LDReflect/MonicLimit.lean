@@ -1,4 +1,9 @@
-import Mathlib
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Monic division commutes with coefficientwise limits on bounded degree
 families. The universal remainder formula also gives analyticity for §4. -/
@@ -17,11 +22,11 @@ def coordinates (A P : Polynomial R) : ℕ ⊕ ℕ → R
   | .inl j => A.coeff j
   | .inr j => P.coeff j
 
-private def dividend (R : Type*) [CommRing R] (q : ℕ) :
+def dividend (R : Type*) [CommRing R] (q : ℕ) :
     Polynomial (MvPolynomial (ℕ ⊕ ℕ) R) :=
   ∑ j ∈ Finset.range (q + 1), C (MvPolynomial.X (Sum.inl j)) * X ^ j
 
-private def divisor (R : Type*) [CommRing R] (d : ℕ) :
+def divisor (R : Type*) [CommRing R] (d : ℕ) :
     Polynomial (MvPolynomial (ℕ ⊕ ℕ) R) :=
   X ^ d + ∑ j ∈ Finset.range d, C (MvPolynomial.X (Sum.inr j)) * X ^ j
 

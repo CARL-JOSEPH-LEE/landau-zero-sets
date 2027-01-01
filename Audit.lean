@@ -1,5 +1,30 @@
-import Paper.States
-import Paper.Modes
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+import Lean
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDConstraints.Tradeoff
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDGerm.LDGerm
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDGrowth.GluedBranches
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDImplicit.Implicit
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDLine.LDLine
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDPoly.Poly
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Dichotomy
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.MonicLimit
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Reflection
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Unbounded
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDRegular.Regular
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LDShape.Shape
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Circle
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Collapse
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Common
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Rigidity
+import all Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Scaling
+import all Paper.Bound
+import all Paper.Modes
+import all Paper.Restriction
+import all Paper.States
 
 /-!
 Run with `lake env lean Audit.lean` after `lake build`.

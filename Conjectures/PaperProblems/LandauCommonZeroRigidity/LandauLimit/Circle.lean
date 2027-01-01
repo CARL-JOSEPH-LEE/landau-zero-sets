@@ -1,10 +1,15 @@
-import Mathlib
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDImplicit.Implicit
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Collapse
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Dichotomy
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDRegular.Regular
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDShape.Shape
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDLine.LDLine
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDImplicit.Implicit
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Collapse
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Dichotomy
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDRegular.Regular
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDShape.Shape
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDLine.LDLine
+
+@[expose] public section
 
 noncomputable section
 namespace LandauCircle

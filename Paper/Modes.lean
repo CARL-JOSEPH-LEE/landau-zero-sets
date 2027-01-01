@@ -1,4 +1,9 @@
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDPoly.Poly
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDPoly.Poly
+
+@[expose] public section
 
 /-! A simultaneous mode test for sets meeting each of finitely many
 concentric circles infinitely often. The test allows gaps of any length. -/

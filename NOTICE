@@ -1,3 +1,10 @@
+Palomar edition of landau-zero-sets
+
+The historical notice below describes the original sources at 0176633404d68971b69b684512ab58dd23671c4a.
+The Lean files in this edition have been adapted to the Lean module system.
+Historical hashes and byte-for-byte statements refer to the pre-migration sources.
+All original credits remain in force. Challenge and Solution are new comparison modules.
+
 Common Zeros of Planar Landau Eigenfunctions
 Copyright 2026 Zhongshu Li
 Licensed under the Apache License, Version 2.0.

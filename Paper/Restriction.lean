@@ -1,5 +1,10 @@
-import Paper.Bound
-import Conjectures.PaperProblems.LandauCommonZeroRigidity
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Bound
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity
+
+@[expose] public section
 
 /-!
 # Positive restriction of a Landau level

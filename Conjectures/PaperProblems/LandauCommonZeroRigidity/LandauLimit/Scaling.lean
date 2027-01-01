@@ -1,4 +1,9 @@
-import Mathlib
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Weighted blow-up of a plane polynomial at infinity. The top face of
 a persistent Landau divisor is a pure power even if several branches coalesce. -/

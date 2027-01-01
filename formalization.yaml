@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: Common Zeros of Planar Landau Eigenfunctions
+  description: Common zeros of a linearly independent family of n entire inputs in the planar Landau representation,
+    with one Gaussian-square-integrable input, are rigid. If they accumulate, they consist of s positive-radius
+    concentric circles and a finite exceptional set, with s ≥ 1 and n+s ≤ q+1 at level q. An associated
+    restriction operator for a nonzero finite atomless measure of compact support has kernel dimension
+    at most q.
+  authors:
+  - Zhongshu Li
+  license: Apache-2.0
+  responsible_maintainers:
+  - Zhongshu Li
+classification:
+  arxiv:
+  - math.SP
+  - math.AP
+  msc2020:
+  - 35J10
+  - 35P05
+sources:
+- title: Common Zeros of Planar Landau Eigenfunctions
+  authors:
+  - Zhongshu Li
+  id: https://hexagonmath.org/2612.11730v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+  note: Versioned preprint presenting this result. Parts of the formal development preceded the preprint.
+- title: Behrndt, Holzmann, Lotoreichik and Raikov, Journal of Spectral Theory 12, Remark 3.5
+  id: https://doi.org/10.4171/JST/422
+  relationship: background
+  note: Motivating finite-dimensionality question and physical representation.
+related_formalizations:
+- id: https://github.com/CARL-JOSEPH-LEE/landau-zero-sets/tree/0176633404d68971b69b684512ab58dd23671c4a
+  relationship: adapts
+  note: The paper repository at its pre-migration revision. This branch uses Lean modules and supplies
+    the independent comparison interface.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/2256b64d1c6475185586228de0d05ad99de99207/lean/Conjectures/PaperProblems/LandauCommonZeroRigidity.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+status:
+  scope: The geometric theorem is in the entire-function representation. Z is the common zero set after
+    dropping the nonvanishing Gaussian factor. The second comparison explicitly assumes an injective entire-function
+    model and the sesquilinear restriction identity. The bridge from a physical magnetic Hamiltonian to
+    this representation belongs to the background literature. The dimension estimate concerns the restriction
+    compression, not the full eigenspace of a perturbed Hamiltonian.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: Codex and Lean 4
+    tool_setup: AI-assisted research, Lean implementation, revision, statement transcription and compilation
+      checks using Mathlib.
+    prompting_notes: Develop and check the mathematical argument, then align each public statement with
+      the pinned source.
+  notes: The author directed the project. OpenAI Codex contributed substantially to mathematical research,
+    formal proofs, manuscript preparation and review. Exact model versions and costs across sessions were
+    not tracked here.
+fidelity:
+  divergences: The geometric theorem is in the entire-function representation. Z is the common zero set
+    after dropping the nonvanishing Gaussian factor. The second comparison explicitly assumes an injective
+    entire-function model and the sesquilinear restriction identity. The bridge from a physical magnetic
+    Hamiltonian to this representation belongs to the background literature. The dimension estimate concerns
+    the restriction compression, not the full eigenspace of a perturbed Hamiltonian.
+review:
+  status: self-assessed
+  notes: Checked against the linked Lean statements and the preprint with AI assistance. No independent
+    human certification of the full correspondence is claimed.
+alignment:
+  namespace: Registry
+  statements:
+  - source: Common-zero theorem
+    lean: Registry.circle_rigidity
+    module: Solution
+    status: proved
+    note: An accumulation point of the common zeros forces concentric circles and finitely many isolated
+      points. After translation and a gauge factor, all the inputs are polynomials.
+  - source: Dimension bound for the restriction form
+    lean: Registry.finite_kernel
+    module: Solution
+    status: proved
+    note: The restriction form on an injective model of entire functions has a kernel of dimension at
+      most the level.
+acknowledgements: Our Goldbach Community, the Lean and Mathlib contributors, and the authors and contributors
+  credited in the paper and NOTICE.

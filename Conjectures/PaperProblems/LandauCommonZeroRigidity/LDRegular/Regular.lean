@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
+
+@[expose] public section
 /-! Regular singularities of the frozen magnetic polynomial.
 
 At a zero of order `m`, every logarithmic jet scaled by the corresponding

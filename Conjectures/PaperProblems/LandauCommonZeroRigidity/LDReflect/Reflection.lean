@@ -1,4 +1,9 @@
-import Mathlib
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Reflection of a component selected by infinitely many diagonal zeros.
 The coefficient variable is z and the outer variable is w. -/

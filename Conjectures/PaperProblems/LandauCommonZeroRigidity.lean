@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Rigidity
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Rigidity
+
+@[expose] public section
 
 /-!
 # Common zero sets of planar Landau states

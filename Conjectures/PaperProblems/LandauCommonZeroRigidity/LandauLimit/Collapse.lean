@@ -1,5 +1,10 @@
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Scaling
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Scaling
+
+@[expose] public section
 
 /-! The affine change of variables and limiting jet together collapse every
 outer face to a single distinct root. -/

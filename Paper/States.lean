@@ -1,4 +1,9 @@
-import Paper.Restriction
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Restriction
+
+@[expose] public section
 
 /-! Common zeros in the pointwise realization of the free level.
 Only the direction from pointwise independence to independence of the

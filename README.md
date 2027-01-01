@@ -95,3 +95,14 @@ lake env lean Audit.lean
 感谢社区提供公开验证与存档，感谢 Lean 和数学库的贡献者。研究、文献检索、证明形式化、写作及审稿广泛使用了 OpenAI Codex。
 
 原始证明和配套代码的出处见[来源说明](NOTICE)。
+
+## Palomar 核验版本
+
+本分支将论文配套代码迁移到 Lean 模块系统。上文的历史链接、文件哈希及原样保留的说明均对应[迁移前的版本](https://github.com/CARL-JOSEPH-LEE/landau-zero-sets/tree/0176633404d68971b69b684512ab58dd23671c4a)。
+
+核验范围见[独立命题](Challenge.lean)、[证明入口](Solution.lean)和[来源与范围说明](formalization.yaml)。命题文件按核验规范留空。证明入口单独导入已证明的模块，不导入命题文件。
+
+```sh
+lake exe cache get
+lake build Challenge Solution
+```

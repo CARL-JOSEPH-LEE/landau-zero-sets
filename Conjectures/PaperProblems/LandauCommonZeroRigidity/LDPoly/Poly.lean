@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LandauLimit.Jet
+
+@[expose] public section
 /-! Circle continuation for a magnetic polynomial and uniqueness of the
 center. The gauge is unnormalized, so no assumption on the sign of α is
 needed. All the analytic assertions concern entire functions. -/

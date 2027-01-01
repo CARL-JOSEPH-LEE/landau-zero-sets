@@ -1,4 +1,9 @@
-import Mathlib
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+
+@[expose] public section
 
 /-! The unbounded branch after the first scaling.
 The inner polynomial variable is z and the outer variable is w.

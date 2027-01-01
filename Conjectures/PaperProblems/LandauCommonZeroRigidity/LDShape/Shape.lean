@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Reflection
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.PaperProblems.LandauCommonZeroRigidity.LDReflect.Reflection
+
+@[expose] public section
 /-! ## Bounded-case shape
 Translate both variables about a conjugate pair. A punctured bound gives
 one triangle of zeros in the coefficient matrix, and reflection gives the
